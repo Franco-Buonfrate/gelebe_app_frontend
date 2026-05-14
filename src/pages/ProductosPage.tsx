@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Search, Plus, Pencil, Trash2, X, ChevronDown,
   TrendingUp, Package,

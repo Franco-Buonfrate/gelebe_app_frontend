@@ -1,14 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   ShoppingCart, Plus, Search, Trash2, X, Eye,
-  Calendar, Filter,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { pedidosService, clientesService, productosService } from '@/services';
 import type {
   PedidoResumen, Cliente, ProductoBusqueda,
-  CreatePedidoDto, CreateItemPedidoDto,
+  CreatePedidoDto,
 } from '@/types';
 import { db } from '@/db';
 import { useOnlineStatus } from '@/hooks';
@@ -24,7 +22,7 @@ function ProductoAutocomplete({
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const doSearch = useCallback(async (q: string) => {
     if (q.length < 2) { setResults([]); return; }
